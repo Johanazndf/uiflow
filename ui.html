@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google - Nature Edition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #1a2980, #26d0ce);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Nature Background */
+        .nature-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .mountain {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(to top, #2c5530, #4a7c59);
+            clip-path: polygon(0 100%, 100% 100%, 100% 30%, 80% 40%, 60% 20%, 40% 50%, 20% 30%, 0 60%);
+        }
+
+        .sun {
+            position: absolute;
+            top: 10%;
+            right: 15%;
+            width: 80px;
+            height: 80px;
+            background: #ffde59;
+            border-radius: 50%;
+            box-shadow: 0 0 40px #ffde59, 0 0 80px #ff9d00;
+            animation: sunGlow 4s infinite alternate;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: cloudMove 20s linear infinite;
+        }
+
+        .cloud1 {
+            width: 120px;
+            height: 40px;
+            top: 20%;
+            left: -120px;
+            animation-duration: 25s;
+        }
+
+        .cloud2 {
+            width: 80px;
+            height: 30px;
+            top: 30%;
+            left: -80px;
+            animation-duration: 20s;
+            animation-delay: 5s;
+        }
+
+        .cloud3 {
+            width: 100px;
+            height: 35px;
+            top: 15%;
+            left: -100px;
+            animation-duration: 30s;
+            animation-delay: 10s;
+        }
+
+        .tree {
+            position: absolute;
+            bottom: 40%;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 60px solid #2c5530;
+        }
+
+        .tree1 { left: 10%; }
+        .tree2 { left: 20%; }
+        .tree3 { left: 30%; }
+        .tree4 { left: 80%; }
+        .tree5 { left: 90%; }
+
+        .bird {
+            position: absolute;
+            color: white;
+            font-size: 24px;
+            animation: birdFly 15s linear infinite;
+        }
+
+        .bird1 { top: 25%; animation-delay: 0s; }
+        .bird2 { top: 30%; animation-delay: 3s; }
+        .bird3 { top: 20%; animation-delay: 7s; }
+
+        @keyframes sunGlow {
+            0% { transform: scale(1); box-shadow: 0 0 40px #ffde59, 0 0 80px #ff9d00; }
+            100% { transform: scale(1.1); box-shadow: 0 0 60px #ffde59, 0 0 100px #ff9d00; }
+        }
+
+        @keyframes cloudMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        @keyframes birdFly {
+            0% { transform: translateX(-50px); }
+            100% { transform: translateX(calc(100vw + 50px)); }
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            position: relative;
+            backdrop-filter: blur(5px);
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+
+        .browser-controls {
+            display: flex;
+            gap: 12px;
+        }
+
+        .control-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1);
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .url-bar {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .url-input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 24px;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 14px;
+            padding-left: 45px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .url-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px white;
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .url-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+        }
+
+        .user-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .theme-toggle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg) scale(1.1);
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .profile {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .profile-img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.1);
+        }
+
+        .profile-menu {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 12px;
+            padding: 8px 0;
+            width: 240px;
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            display: none;
+        }
+
+        .profile:hover .profile-menu {
+            display: block;
+        }
+
+        .profile-menu-item {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            border: none;
+            background: none;
+            color: white;
+            width: 100%;
+            text-align: left;
+        }
+
+        .profile-menu-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-menu-divider {
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.2);
+            margin: 8px 0;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px 40px;
+            min-height: calc(100vh - 160px);
+        }
+
+        .logo-container {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .google-logo {
+            display: flex;
+            font-size: 80px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-letter {
+            transition: transform 0.3s ease;
+        }
+
+        .logo-letter:nth-child(1) { color: #4285F4; }
+        .logo-letter:nth-child(2) { color: #EA4335; }
+        .logo-letter:nth-child(3) { color: #FBBC05; }
+        .logo-letter:nth-child(4) { color: #4285F4; }
+        .logo-letter:nth-child(5) { color: #34A853; }
+        .logo-letter:nth-child(6) { color: #EA4335; }
+
+        .logo-container:hover .logo-letter:nth-child(1) { transform: rotate(-15deg); }
+        .logo-container:hover .logo-letter:nth-child(2) { transform: translateY(-10px); }
+        .logo-container:hover .logo-letter:nth-child(3) { transform: rotate(15deg); }
+        .logo-container:hover .logo-letter:nth-child(4) { transform: translateY(10px); }
+        .logo-container:hover .logo-letter:nth-child(5) { transform: rotate(-10deg); }
+        .logo-container:hover .logo-letter:nth-child(6) { transform: translateY(-10px); }
+
+        .tagline {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .search-container {
+            width: 100%;
+            max-width: 600px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 16px 50px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-box:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px white;
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+        }
+
+        .search-actions {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 15px;
+        }
+
+        .search-action {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            transition: all 0.2s ease;
+            background: none;
+            border: none;
+        }
+
+        .search-action:hover {
+            transform: scale(1.1);
+        }
+
+        .search-buttons {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .search-btn {
+            padding: 10px 20px;
+            border-radius: 4px;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Content Sections */
+        .content-sections {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .section {
+            flex: 1;
+            min-width: 300px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+        }
+
+        .section-title {
+            font-size: 18px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #FBBC05;
+        }
+
+        .news-item, .search-item, .tab-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            width: 100%;
+            background: none;
+            border: none;
+            color: white;
+            text-align: left;
+        }
+
+        .news-item:last-child, 
+        .search-item:last-child, 
+        .tab-item:last-child {
+            border-bottom: none;
+        }
+
+        .news-item:hover, 
+        .search-item:hover, 
+        .tab-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding-left: 8px;
+            padding-right: 8px;
+        }
+
+        .news-thumbnail {
+            width: 60px;
+            height: 40px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 10px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .news-content {
+            flex: 1;
+        }
+
+        .news-headline {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .news-source {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .tab-favicon {
+            width: 16px;
+            height: 16px;
+            margin-right: 12px;
+            border-radius: 4px;
+            background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 10px;
+            flex-shrink: 0;
+        }
+
+        .tab-title {
+            font-size: 14px;
+        }
+
+        .search-item {
+            padding: 8px 0;
+        }
+
+        .search-term {
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .footer-region {
+            padding: 12px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-links-group {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: white;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .content-sections {
+                flex-direction: column;
+            }
+            
+            .url-bar {
+                max-width: 400px;
+            }
+            
+            .google-logo {
+                font-size: 60px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 16px;
+            }
+            
+            .url-bar {
+                display: none;
+            }
+            
+            .google-logo {
+                font-size: 50px;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 16px;
+                align-items: center;
+            }
+            
+            .footer-links-group {
+                justify-content: center;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .browser-controls {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 20px;
+                background-color: rgba(0, 0, 0, 0.7);
+                padding: 15px;
+                border-radius: 12px;
+                backdrop-filter: blur(10px);
+                z-index: 100;
+            }
+
+            .browser-controls.mobile-open {
+                display: flex;
+            }
+
+            .section {
+                min-width: 100%;
+            }
+
+            .sun {
+                width: 60px;
+                height: 60px;
+                right: 10%;
+            }
+
+            .cloud1 { width: 80px; height: 30px; }
+            .cloud2 { width: 60px; height: 20px; }
+            .cloud3 { width: 70px; height: 25px; }
+        }
+
+        @media (max-width: 480px) {
+            .google-logo {
+                font-size: 40px;
+            }
+            
+            .search-buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .search-btn {
+                width: 100%;
+            }
+            
+            .section {
+                padding: 15px;
+            }
+
+            .main-content {
+                padding: 40px 15px 30px;
+            }
+
+            .tagline {
+                font-size: 16px;
+                padding: 0 10px;
+            }
+
+            .tree {
+                border-left: 10px solid transparent;
+                border-right: 10px solid transparent;
+                border-bottom: 40px solid #2c5530;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Nature Background -->
+    <div class="nature-bg">
+        <div class="sun"></div>
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+        <div class="bird bird1"><i class="fas fa-dove"></i></div>
+        <div class="bird bird2"><i class="fas fa-dove"></i></div>
+        <div class="bird bird3"><i class="fas fa-dove"></i></div>
+        <div class="tree tree1"></div>
+        <div class="tree tree2"></div>
+        <div class="tree tree3"></div>
+        <div class="tree tree4"></div>
+        <div class="tree tree5"></div>
+        <div class="mountain"></div>
+    </div>
+    
+    <header>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <div class="browser-controls" id="browserControls">
+            <button class="control-btn" id="back">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <button class="control-btn" id="forward">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <button class="control-btn" id="reload">
+                <i class="fas fa-redo"></i>
+            </button>
+            <button class="control-btn" id="settings">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
+        
+        <div class="url-bar">
+            <i class="fas fa-lock url-icon"></i>
+            <input type="text" class="url-input" value="https://www.google.com/" readonly>
+        </div>
+        
+        <div class="user-controls">
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="profile">
+                <div class="profile-img">JD</div>
+                <div class="profile-menu">
+                    <button class="profile-menu-item" data-action="account">
+                        <i class="fas fa-user-circle"></i>
+                        <span>John Doe</span>
+                    </button>
+                    <button class="profile-menu-item" data-action="email">
+                        <i class="fas fa-envelope"></i>
+                        <span>user@example.com</span>
+                    </button>
+                    <div class="profile-menu-divider"></div>
+                    <button class="profile-menu-item" data-action="manage">
+                        <i class="fas fa-cog"></i>
+                        <span>Manage your Google Account</span>
+                    </button>
+                    <button class="profile-menu-item" data-action="add-account">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Add another account</span>
+                    </button>
+                    <div class="profile-menu-divider"></div>
+                    <button class="profile-menu-item" data-action="signout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Sign out</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main-content">
+        <div class="logo-container">
+            <div class="google-logo">
+                <span class="logo-letter">G</span>
+                <span class="logo-letter">o</span>
+                <span class="logo-letter">o</span>
+                <span class="logo-letter">g</span>
+                <span class="logo-letter">l</span>
+                <span class="logo-letter">e</span>
+            </div>
+        </div>
+        
+        <p class="tagline">Search the world's information, including webpages, images, videos and more.</p>
+        
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-box" placeholder="Search Google or type a URL" id="searchInput">
+            <div class="search-actions">
+                <button class="search-action" id="voiceSearch">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="search-action" id="imageSearch">
+                    <i class="fas fa-camera"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="search-buttons">
+            <button class="search-btn" id="googleSearch">Google Search</button>
+            <button class="search-btn" id="luckySearch">I'm Feeling Lucky</button>
+        </div>
+        
+        <div class="content-sections">
+            <div class="section">
+                <h3 class="section-title">
+                    <i class="fas fa-fire"></i>
+                    Trending News
+                </h3>
+                <button class="news-item" data-url="https://timesofindia.indiatimes.com/">
+                    <div class="news-thumbnail">IND TECH</div>
+                    <div class="news-content">
+                        <div class="news-headline">India announces new tech innovation grant</div>
+                        <div class="news-source">Times of India</div>
+                    </div>
+                </button>
+                <button class="news-item" data-url="https://economictimes.indiatimes.com/">
+                    <div class="news-thumbnail">MARKET</div>
+                    <div class="news-content">
+                        <div class="news-headline">Global markets rally after crypto surge</div>
+                        <div class="news-source">Economic Times</div>
+                    </div>
+                </button>
+                <button class="news-item" data-url="https://www.hindustantimes.com/">
+                    <div class="news-thumbnail">SPACE</div>
+                    <div class="news-content">
+                        <div class="news-headline">ISRO prepares next mission for 2026</div>
+                        <div class="news-source">Hindustan Times</div>
+                    </div>
+                </button>
+            </div>
+            
+            <div class="section">
+                <h3 class="section-title">
+                    <i class="fas fa-clock"></i>
+                    Recent Tabs
+                </h3>
+                <button class="tab-item" data-url="https://www.youtube.com/">
+                    <div class="tab-favicon">YT</div>
+                    <div class="tab-title">YouTube</div>
+                </button>
+                <button class="tab-item" data-url="https://mail.google.com/">
+                    <div class="tab-favicon">GM</div>
+                    <div class="tab-title">Gmail</div>
+                </button>
+                <button class="tab-item" data-url="https://stackoverflow.com/">
+                    <div class="tab-favicon">SO</div>
+                    <div class="tab-title">StackOverflow</div>
+                </button>
+                <button class="tab-item" data-url="https://www.figma.com/">
+                    <div class="tab-favicon">FG</div>
+                    <div class="tab-title">Figma – UI Flow</div>
+                </button>
+            </div>
+            
+            <div class="section">
+                <h3 class="section-title">
+                    <i class="fas fa-chart-line"></i>
+                    Top Searches
+                </h3>
+                <button class="search-item" data-query="Cricket World Cup updates">
+                    <div class="search-term">Cricket World Cup updates</div>
+                </button>
+                <button class="search-item" data-query="Best phones under 20000">
+                    <div class="search-term">Best phones under 20000</div>
+                </button>
+                <button class="search-item" data-query="Weather tomorrow">
+                    <div class="search-term">Weather tomorrow</div>
+                </button>
+                <button class="search-item" data-query="AI tools for students">
+                    <div class="search-term">AI tools for students</div>
+                </button>
+                <button class="search-item" data-query="Trending memes">
+                    <div class="search-term">Trending memes</div>
+                </button>
+                <button class="search-item" data-query="How to learn React fast">
+                    <div class="search-term">How to learn React fast</div>
+                </button>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-region">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>India</span>
+        </div>
+        <div class="footer-links">
+            <div class="footer-links-group">
+                <a href="https://about.google/" class="footer-link">About</a>
+                <a href="https://ads.google.com/" class="footer-link">Advertising</a>
+                <a href="https://www.google.com/business/" class="footer-link">Business</a>
+                <a href="https://www.google.com/search/howsearchworks/" class="footer-link">How Search works</a>
+            </div>
+            <div class="footer-links-group">
+                <a href="https://policies.google.com/privacy" class="footer-link">Privacy</a>
+                <a href="https://policies.google.com/terms" class="footer-link">Terms</a>
+                <a href="#" class="footer-link" id="settingsLink">Settings</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Search functionality
+        const searchBox = document.getElementById('searchInput');
+        const googleSearchBtn = document.getElementById('googleSearch');
+        const luckySearchBtn = document.getElementById('luckySearch');
+        
+        function performSearch(query, isLucky = false) {
+            if (query.trim()) {
+                if (isLucky) {
+                    window.location.href = `https://www.google.com/search?q=${encodeURIComponent(query)}&btnI=1`;
+                } else {
+                    window.location.href = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+                }
+            }
+        }
+        
+        googleSearchBtn.addEventListener('click', () => {
+            performSearch(searchBox.value);
+        });
+        
+        luckySearchBtn.addEventListener('click', () => {
+            performSearch(searchBox.value, true);
+        });
+        
+        searchBox.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                performSearch(searchBox.value);
+            }
+        });
+
+        // Search box placeholder rotation
+        const placeholders = [
+            "Search Google or type a URL",
+            "Try searching: weather, news, movies...",
+            "What do you want to learn today?",
+            "Ask anything…"
+        ];
+        
+        let placeholderIndex = 0;
+        
+        function rotatePlaceholder() {
+            searchBox.placeholder = placeholders[placeholderIndex];
+            placeholderIndex = (placeholderIndex + 1) % placeholders.length;
+        }
+        
+        setInterval(rotatePlaceholder, 3000);
+
+        // Browser controls functionality
+        const backBtn = document.getElementById('back');
+        const forwardBtn = document.getElementById('forward');
+        const reloadBtn = document.getElementById('reload');
+        const settingsBtn = document.getElementById('settings');
+        
+        backBtn.addEventListener('click', () => {
+            backBtn.style.transform = 'translateX(-5px)';
+            setTimeout(() => {
+                backBtn.style.transform = 'translateX(0)';
+            }, 200);
+            window.history.back();
+        });
+        
+        forwardBtn.addEventListener('click', () => {
+            forwardBtn.style.transform = 'translateX(5px)';
+            setTimeout(() => {
+                forwardBtn.style.transform = 'translateX(0)';
+            }, 200);
+            window.history.forward();
+        });
+        
+        reloadBtn.addEventListener('click', () => {
+            reloadBtn.style.transform = 'rotate(360deg)';
+            setTimeout(() => {
+                reloadBtn.style.transform = 'rotate(0)';
+            }, 500);
+            window.location.reload();
+        });
+        
+        settingsBtn.addEventListener('click', () => {
+            alert('Settings would open here in a real browser');
+        });
+
+        // Voice search animation
+        const voiceSearch = document.getElementById('voiceSearch');
+        voiceSearch.addEventListener('click', () => {
+            voiceSearch.style.transform = 'scale(1.5)';
+            voiceSearch.style.color = '#FBBC05';
+            setTimeout(() => {
+                voiceSearch.style.transform = 'scale(1)';
+                voiceSearch.style.color = '';
+            }, 500);
+            alert('Voice search activated! Speak now...');
+        });
+
+        // Image search animation
+        const imageSearch = document.getElementById('imageSearch');
+        imageSearch.addEventListener('click', () => {
+            imageSearch.style.transform = 'scale(1.5)';
+            imageSearch.style.color = '#4285F4';
+            setTimeout(() => {
+                imageSearch.style.transform = 'scale(1)';
+                imageSearch.style.color = '';
+            }, 500);
+            alert('Image search would open here');
+        });
+
+        // News items click handlers
+        const newsItems = document.querySelectorAll('.news-item');
+        newsItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const url = item.getAttribute('data-url');
+                if (url) {
+                    window.open(url, '_blank');
+                }
+            });
+        });
+
+        // Tab items click handlers
+        const tabItems = document.querySelectorAll('.tab-item');
+        tabItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const url = item.getAttribute('data-url');
+                if (url) {
+                    window.open(url, '_blank');
+                }
+            });
+        });
+
+        // Search items click handlers
+        const searchItems = document.querySelectorAll('.search-item');
+        searchItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const query = item.getAttribute('data-query');
+                if (query) {
+                    searchBox.value = query;
+                    performSearch(query);
+                }
+            });
+        });
+
+        // Profile menu functionality
+        const profileMenuItems = document.querySelectorAll('.profile-menu-item');
+        profileMenuItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const action = item.getAttribute('data-action');
+                switch(action) {
+                    case 'account':
+                        alert('Opening account details...');
+                        break;
+                    case 'email':
+                        alert('Opening email: user@example.com');
+                        break;
+                    case 'manage':
+                        alert('Opening Google Account management...');
+                        break;
+                    case 'add-account':
+                        alert('Opening add account screen...');
+                        break;
+                    case 'signout':
+                        if (confirm('Are you sure you want to sign out?')) {
+                            alert('Signing out...');
+                        }
+                        break;
+                }
+            });
+        });
+
+        // Footer links
+        const settingsLink = document.getElementById('settingsLink');
+        settingsLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Settings would open here');
+        });
+
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const browserControls = document.getElementById('browserControls');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            browserControls.classList.toggle('mobile-open');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.browser-controls') && !e.target.closest('.mobile-menu-btn')) {
+                browserControls.classList.remove('mobile-open');
+            }
+        });
+    </script>
+</body>
+</html>
